@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "global": {
+    "exact": [
+      "fbclid",
+      "gclid",
+      "dclid",
+      "msclkid",
+      "ttclid",
+      "twclid",
+      "wbraid",
+      "gbraid",
+      "_ga",
+      "_gl",
+      "mc_cid",
+      "mc_eid",
+      "vero_conv",
+      "vero_id",
+      "oly_anon_id",
+      "oly_enc_id",
+      "rb_clickid",
+      "s_cid",
+      "igshid",
+      "irclickid",
+      "irgwc"
+    ],
+    "prefix": [
+      "utm_",
+      "pk_",
+      "mtm_",
+      "hsa_"
+    ]
+  },
+  "domains": {
+    "airbnb.com": {
+      "exact": [
+        "source_impression_id",
+        "viralityentrypoint",
+        "unique_share_id",
+        "share_id",
+        "s"
+      ]
+    },
+    "amazon.com": {
+      "exact": [
+        "tag",
+        "linkcode",
+        "camp",
+        "creative",
+        "creativeasin",
+        "ascsubtag",
+        "ref_"
+      ],
+      "prefix": [
+        "pf_rd_",
+        "pd_rd_"
+      ]
+    },
+    "amazon.co.uk": {
+      "exact": [
+        "tag",
+        "linkcode",
+        "camp",
+        "creative",
+        "creativeasin",
+        "ascsubtag",
+        "ref_"
+      ],
+      "prefix": [
+        "pf_rd_",
+        "pd_rd_"
+      ]
+    },
+    "amazon.de": {
+      "exact": [
+        "tag",
+        "linkcode",
+        "camp",
+        "creative",
+        "creativeasin",
+        "ascsubtag",
+        "ref_"
+      ],
+      "prefix": [
+        "pf_rd_",
+        "pd_rd_"
+      ]
+    },
+    "amazon.es": {
+      "exact": [
+        "tag",
+        "linkcode",
+        "camp",
+        "creative",
+        "creativeasin",
+        "ascsubtag",
+        "ref_"
+      ],
+      "prefix": [
+        "pf_rd_",
+        "pd_rd_"
+      ]
+    },
+    "amazon.com.mx": {
+      "exact": [
+        "tag",
+        "linkcode",
+        "camp",
+        "creative",
+        "creativeasin",
+        "ascsubtag",
+        "ref_"
+      ],
+      "prefix": [
+        "pf_rd_",
+        "pd_rd_"
+      ]
+    },
+    "youtube.com": {
+      "exact": [
+        "si",
+        "feature"
+      ]
+    },
+    "youtu.be": {
+      "exact": [
+        "si",
+        "feature"
+      ]
+    },
+    "spotify.com": {
+      "exact": [
+        "si"
+      ]
+    },
+    "x.com": {
+      "exact": [
+        "s",
+        "t"
+      ]
+    },
+    "twitter.com": {
+      "exact": [
+        "s",
+        "t"
+      ]
+    },
+    "linkedin.com": {
+      "exact": [
+        "trk",
+        "trackingid",
+        "lipi",
+        "midtoken",
+        "midsig"
+      ]
+    },
+    "reddit.com": {
+      "exact": [
+        "share_id",
+        "rdt"
+      ]
+    },
+    "instagram.com": {
+      "exact": [
+        "igsh",
+        "igshid"
+      ]
+    },
+    "tiktok.com": {
+      "exact": [
+        "_r",
+        "_t",
+        "is_from_webapp",
+        "sender_device"
+      ]
+    }
+  }
+}

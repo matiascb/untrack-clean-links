@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Untrack</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <img src="icons/icon32.png" width="28" height="28" alt="" />
+          <div>
+            <h1>Untrack</h1>
+            <p>clean links, cleanly</p>
+          </div>
+        </div>
+        <button id="settingsButton" class="icon-button" type="button" aria-label="Open settings" title="Settings">⚙</button>
+      </header>
+
+      <section class="current-card clipboard-card" aria-labelledby="clipboardTitle">
+        <div class="eyebrow">Copied link</div>
+        <h2 id="clipboardTitle">Copied link</h2>
+        <p id="clipboardPreview" class="url-preview">Copy a link, then click Read copied link.</p>
+        <div id="clipboardMeta" class="result-meta" aria-live="polite"></div>
+        <button id="clipboardButton" class="primary" type="button">Read copied link</button>
+        <div id="clipboardPaste" class="paste-fallback" hidden>
+          <label for="clipboardPasteInput">Or paste the link here</label>
+          <textarea id="clipboardPasteInput" rows="2" placeholder="Paste a URL or text containing one"></textarea>
+        </div>
+      </section>
+
+      <section class="current-card secondary-card" aria-labelledby="pageTitle">
+        <div class="eyebrow">Current tab</div>
+        <h2 id="pageTitle">Checking this tab…</h2>
+        <p id="pageUrlPreview" class="url-preview"></p>
+        <div id="pageMeta" class="result-meta" aria-live="polite"></div>
+        <button id="pageCopyButton" class="secondary-button" type="button" disabled>Copy clean page link</button>
+      </section>
+
+      <section class="history-section" aria-labelledby="historyTitle">
+        <div class="section-heading">
+          <h2 id="historyTitle">Recent</h2>
+          <button id="clearHistoryButton" class="text-button" type="button">Clear</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <p class="privacy-note">Clipboard contents, URLs and history stay local to this Chrome profile.</p>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

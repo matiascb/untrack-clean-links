@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Untrack Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <div class="brand-line">
+          <img src="icons/icon48.png" width="42" height="42" alt="" />
+          <div>
+            <h1>Untrack</h1>
+            <p>Settings</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="panel">
+        <h2>History</h2>
+        <label class="setting-row">
+          <span>
+            <strong>Save cleaned links</strong>
+            <small>Stores history only in Chrome's local extension storage.</small>
+          </span>
+          <input id="saveHistory" type="checkbox" />
+        </label>
+        <label class="setting-row">
+          <span>
+            <strong>Keep original URLs</strong>
+            <small>Lets you compare the original and cleaned link later.</small>
+          </span>
+          <input id="saveOriginalUrls" type="checkbox" />
+        </label>
+        <button id="clearHistory" class="secondary" type="button">Clear local history</button>
+      </section>
+
+      <section class="panel">
+        <h2>Privacy</h2>
+        <p>Cleaning happens locally. This proof of concept has no analytics, account, backend, or URL uploads.</p>
+        <p>History uses <code>chrome.storage.local</code>, not Chrome Sync.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Rules</h2>
+        <p>Untrack is intentionally conservative. It removes known tracking parameters and preserves unknown parameters.</p>
+        <p>The rules live in <code>rules.json</code> so the same list can later be reused by the iOS app.</p>
+      </section>
+
+      <div id="status" class="status" aria-live="polite"></div>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
