@@ -2,14 +2,14 @@
 
 Untrack is a small Chrome extension for copying links without known tracking query parameters. It cleans URLs locally and leaves parameters it does not recognize in place.
 
-**Status:** version 0.2.1, an experimental Manifest V3 build for personal testing. It has not been published to the Chrome Web Store.
+**Status:** version 0.2.2, an experimental Manifest V3 build for personal testing. It has not been published to the Chrome Web Store.
 
 ## What it does
 
 - **Copied link:** Copy a link from a site or app, open Untrack, review the cleaned preview, and click **Clean copied link** to replace the clipboard contents. Untrack can find the first HTTP or HTTPS URL inside copied text.
 - **Current tab:** Open Untrack on a web page and click **Copy clean page link**.
 - **Context menu:** Right-click a link and choose **Copy clean link with Untrack**, or right-click a page and choose **Copy clean page URL**. A brief ✓ badge indicates a successful copy.
-- **Local history:** Recopy recent cleaned links, clear history, or change history settings.
+- **Local history:** See recent links in the popup and the full saved history in Settings, with original and cleaned URLs. Clear history or change what is saved.
 
 For example:
 
@@ -53,7 +53,7 @@ To propose a rule change, include a real example URL, explain why the parameter 
 
 URL cleaning happens inside the extension. This version has no account, backend, analytics, remote rules, URL uploads, or Chrome Sync. It reads clipboard text when the popup gains focus or when you explicitly retry; it writes a cleaned URL only after you choose a copy action.
 
-History uses <code>chrome.storage.local</code> in the current Chrome profile. **History is on by default, and it stores both the original and cleaned URL by default.** It keeps up to 200 entries; the popup shows the five most recent. URLs can contain private information, including tokens or search terms. In **Settings**, you can turn off future history saves, turn off future original-URL saves, and clear existing history. Changing either setting does not erase entries already saved; use **Clear local history** for that.
+History uses <code>chrome.storage.local</code> in the current Chrome profile. **History is on by default, and it stores both the original and cleaned URL by default.** It keeps up to 200 entries; the popup shows the five most recent, while Settings lists every saved entry with its original and cleaned URL. Entries saved while original-URL storage was off show “Original URL was not saved.” URLs can contain private information, including tokens or search terms. In **Settings**, you can turn off future history saves, turn off future original-URL saves, and clear existing history. Changing either setting does not erase entries already saved; use **Clear local history** for that. Settings also displays the installed extension version.
 
 The manifest requests these permissions:
 
@@ -73,9 +73,10 @@ The extension uses plain JavaScript, HTML, and CSS. No package manager or bundle
 ~~~sh
 node test-cleaner.mjs
 node test-popup.mjs
+node test-options.mjs
 ~~~
 
-The cleaner test covers representative global and domain rules, including the X example. The popup test covers a focus-related read failure, a click retry, manual paste, and the offscreen copy fallback. These tests run with Node.js 22. The 0.2.1 copied-link read and both normal and fallback writes were also checked in Chrome for Testing 156 on macOS.
+The cleaner test covers representative global and domain rules, including the X example. The popup test covers a focus-related read failure, a click retry, manual paste, and the offscreen copy fallback. The Settings test covers the version, full saved history, missing original URLs, live updates, and clearing history. These tests run with Node.js 22. The copied-link read and both normal and fallback writes were also checked in Chrome for Testing 156 on macOS.
 
 For a manual browser check, try a copied X link, a current-tab link with <code>utm_source</code>, and both context-menu actions. Also verify the paste fallback by denying clipboard access or testing a browser state where the read is blocked.
 
