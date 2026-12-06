@@ -19,18 +19,29 @@
       </header>
 
       <section class="panel">
+        <h2>Clipboard</h2>
+        <label class="setting-row">
+          <span>
+            <strong>Preview copied links when Untrack opens</strong>
+            <small>When enabled, opening the popup reads the current clipboard text to find a web link. Clipboard text stays on this device and is not saved unless you copy a link with history enabled.</small>
+          </span>
+          <input id="autoReadClipboard" type="checkbox" />
+        </label>
+      </section>
+
+      <section class="panel">
         <h2>History settings</h2>
         <label class="setting-row">
           <span>
             <strong>Save cleaned links</strong>
-            <small>Stores future links only in Chrome's local extension storage. Turning this off does not erase existing history.</small>
+            <small>Off by default. When enabled, stores future cleaned links in Chrome's local extension storage. Turning this off does not erase existing history.</small>
           </span>
           <input id="saveHistory" type="checkbox" />
         </label>
         <label class="setting-row">
           <span>
             <strong>Keep original URLs</strong>
-            <small>Lets you compare the original and cleaned link later.</small>
+            <small>Off by default. When enabled with history, saves the full original URL alongside the cleaned link. URLs can contain private information.</small>
           </span>
           <input id="saveOriginalUrls" type="checkbox" />
         </label>
@@ -50,14 +61,21 @@
 
       <section class="panel">
         <h2>Privacy</h2>
-        <p>Cleaning happens locally. This proof of concept has no analytics, account, backend, or URL uploads.</p>
+        <p>Cleaning happens locally. Untrack has no analytics, account, backend, or URL uploads.</p>
         <p>History uses <code>chrome.storage.local</code>, not Chrome Sync.</p>
+        <p><a href="https://github.com/matiascb/untrack-clean-links/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Read the privacy policy</a></p>
       </section>
 
       <section class="panel">
         <h2>Rules</h2>
         <p>Untrack is intentionally conservative. It removes known tracking parameters and preserves unknown parameters.</p>
-        <p>The rules live in <code>rules.json</code> so the same list can later be reused by the iOS app.</p>
+        <p>The rules live in <code>rules.json</code>.</p>
+      </section>
+
+      <section class="panel">
+        <h2>About</h2>
+        <p><a href="https://github.com/matiascb/untrack-clean-links" target="_blank" rel="noopener noreferrer">Source code and issues on GitHub</a></p>
+        <p>Created by <a href="https://x.com/matias" target="_blank" rel="noopener noreferrer">@matias on X</a>.</p>
       </section>
 
       <div id="status" class="status" aria-live="polite"></div>

@@ -2,11 +2,11 @@
 
 Untrack is a small Chrome extension for copying links without known tracking query parameters. It cleans URLs locally and leaves parameters it does not recognize in place.
 
-**Status:** version 0.2.2, an experimental Manifest V3 build for personal testing. It has not been published to the Chrome Web Store.
+**Version:** 0.2.3 (Manifest V3). See the [privacy policy](PRIVACY.md) and [MIT license](LICENSE).
 
 ## What it does
 
-- **Copied link:** Copy a link from a site or app, open Untrack, review the cleaned preview, and click **Clean copied link** to replace the clipboard contents. Untrack can find the first HTTP or HTTPS URL inside copied text.
+- **Copied link:** Copy a link from a site or app, open Untrack, and click **Read copied link** to preview the result. Click **Clean copied link** to replace the clipboard contents. You can opt in to automatic clipboard preview in Settings. Untrack can find the first HTTP or HTTPS URL inside copied text.
 - **Current tab:** Open Untrack on a web page and click **Copy clean page link**.
 - **Context menu:** Right-click a link and choose **Copy clean link with Untrack**, or right-click a page and choose **Copy clean page URL**. A brief ✓ badge indicates a successful copy.
 - **Local history:** See recent links in the popup and the full saved history in Settings, with original and cleaned URLs. Clear history or change what is saved.
@@ -34,10 +34,10 @@ If another unpacked copy of Untrack is already installed from a different folder
 ## Use the copied-link flow
 
 1. Use a site's **Copy link** action, such as **Share → Copy link** on X.
-2. Open Untrack from the toolbar. Once the popup has focus, it tries to read the clipboard and shows a preview and the number of parameters it would remove.
+2. Open Untrack from the toolbar and click **Read copied link**. It reads the clipboard and shows a preview and the number of parameters it would remove. You can enable automatic preview in Settings if you prefer the popup to read the clipboard when it opens.
 3. Click **Clean copied link**, then paste the cleaned URL where you need it.
 
-If Chrome blocks the initial read, click **Try reading clipboard**. If it is still blocked, paste the URL into the field in the top card and click **Clean copied link**. The button remains available after a failed read. Chrome may reject a clipboard read before the popup gains focus, and the operating system may also restrict clipboard access.
+If Chrome blocks the read, click **Try reading clipboard**. If it is still blocked, paste the URL into the field in the top card and click **Clean copied link**. The button remains available after a failed read. Chrome may reject a clipboard read before the popup gains focus, and the operating system may also restrict clipboard access.
 
 Only HTTP and HTTPS URLs are accepted. If copied text contains multiple URLs, Untrack uses the first one it finds.
 
@@ -51,9 +51,9 @@ To propose a rule change, include a real example URL, explain why the parameter 
 
 ## Privacy and storage
 
-URL cleaning happens inside the extension. This version has no account, backend, analytics, remote rules, URL uploads, or Chrome Sync. It reads clipboard text when the popup gains focus or when you explicitly retry; it writes a cleaned URL only after you choose a copy action.
+URL cleaning happens inside the extension. Untrack has no account, backend, analytics, remote rules, URL uploads, or Chrome Sync. It reads clipboard text when you click **Read copied link** or, if you opt in, when the popup opens. It writes a cleaned URL only after you choose a copy action.
 
-History uses <code>chrome.storage.local</code> in the current Chrome profile. **History is on by default, and it stores both the original and cleaned URL by default.** It keeps up to 200 entries; the popup shows the five most recent, while Settings lists every saved entry with its original and cleaned URL. Entries saved while original-URL storage was off show “Original URL was not saved.” URLs can contain private information, including tokens or search terms. In **Settings**, you can turn off future history saves, turn off future original-URL saves, and clear existing history. Changing either setting does not erase entries already saved; use **Clear local history** for that. Settings also displays the installed extension version.
+History uses <code>chrome.storage.local</code> in the current Chrome profile. **History and original-URL storage are off by default.** If you turn on history, it keeps up to 200 entries; the popup shows the five most recent, while Settings lists every saved entry with its original and cleaned URL when the original was saved. Entries saved while original-URL storage was off show “Original URL was not saved.” URLs can contain private information, including tokens or search terms. In **Settings**, you can change future history and original-URL saves and clear existing history. Changing either setting does not erase entries already saved; use **Clear local history** for that. If you used an earlier build, its saved history remains until you clear it. Settings also displays the installed extension version. See the full [privacy policy](PRIVACY.md).
 
 The manifest requests these permissions:
 
@@ -74,9 +74,10 @@ The extension uses plain JavaScript, HTML, and CSS. No package manager or bundle
 node test-cleaner.mjs
 node test-popup.mjs
 node test-options.mjs
+node test-storage.mjs
 ~~~
 
-The cleaner test covers representative global and domain rules, including the X example. The popup test covers a focus-related read failure, a click retry, manual paste, and the offscreen copy fallback. The Settings test covers the version, full saved history, missing original URLs, live updates, and clearing history. These tests run with Node.js 22. The copied-link read and both normal and fallback writes were also checked in Chrome for Testing 156 on macOS.
+The cleaner test covers representative global and domain rules, including the X example. The popup test covers clipboard opt-in, a blocked read, a click retry, manual paste, and the offscreen copy fallback. The Settings test covers the version, full saved history, missing original URLs, live updates, and clearing history. The storage test checks that history and original URLs need separate opt-ins. These tests run with Node.js 22. The copied-link read and both normal and fallback writes were also checked in Chrome for Testing 156 on macOS in an earlier build; version 0.2.3 still needs its own manual browser check before store submission.
 
 For a manual browser check, try a copied X link, a current-tab link with <code>utm_source</code>, and both context-menu actions. Also verify the paste fallback by denying clipboard access or testing a browser state where the read is blocked.
 
@@ -88,8 +89,8 @@ For a manual browser check, try a copied X link, a current-tab link with <code>u
 | <code>background.js</code>, <code>offscreen.html</code>, <code>offscreen.js</code> | Context menus and background clipboard copy. |
 | <code>storage.js</code>, <code>options.html</code>, <code>options.css</code>, <code>options.js</code> | Local history and settings. |
 
-## Release status
+## Release
 
-This repository is a prototype. Before a public release, the rule list and link behavior need broader testing, the history defaults need a privacy review, and the Chrome Web Store listing and privacy disclosures need to match the actual behavior. A store upload ZIP must contain <code>manifest.json</code> at the ZIP root; selecting this repository folder is intended for unpacked installation.
+The source is available under the [MIT license](LICENSE). The draft [Chrome Web Store listing](STORE_LISTING.md) includes privacy and permission explanations and reviewer test steps. The [privacy policy](PRIVACY.md) describes local processing and optional history.
 
-No open source license has been selected yet. Making the repository public and choosing a license are separate release decisions.
+Run `./scripts/package.sh` to create the store ZIP in `.release/`. The ZIP contains only extension files with `manifest.json` at its root. The extension can also be loaded unpacked from the repository folder for local testing.

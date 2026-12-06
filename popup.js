@@ -1,5 +1,5 @@
 import { cleanUrl, extractUrlFromText } from "./cleaner.js";
-import { addHistoryItem, clearHistory, getHistory } from "./storage.js";
+import { addHistoryItem, clearHistory, getHistory, getSettings } from "./storage.js";
 
 const clipboardTitle = document.getElementById("clipboardTitle");
 const clipboardPreview = document.getElementById("clipboardPreview");
@@ -270,10 +270,14 @@ clearHistoryButton.addEventListener("click", async () => {
 
 settingsButton.addEventListener("click", () => chrome.runtime.openOptionsPage());
 
-function startAutoRead() {
+async function startAutoRead() {
   if (autoReadStarted || !document.hasFocus()) return;
   autoReadStarted = true;
-  void readClipboard();
+  try {
+    if ((await getSettings()).autoReadClipboard) await readClipboard();
+  } catch (error) {
+    console.error("Untrack settings load failed", error);
+  }
 }
 
 window.addEventListener("focus", startAutoRead);

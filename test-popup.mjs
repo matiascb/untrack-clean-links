@@ -81,7 +81,10 @@ assert.equal(element("clipboardButton").disabled, false);
 focused = true;
 windowListeners.get("focus")();
 await new Promise((resolve) => setImmediate(resolve));
-assert.equal(reads, 1);
+assert.equal(reads, 0, "clipboard must not be read on open without opt-in");
+
+await element("clipboardButton").fire("click");
+assert.equal(reads, 1, "clicking Read copied link explicitly reads the clipboard");
 assert.equal(element("clipboardTitle").textContent, "Clipboard access blocked");
 assert.equal(element("clipboardButton").disabled, false, "a failed read must not strand the button");
 assert.equal(element("clipboardPaste").hidden, false);
@@ -89,8 +92,7 @@ assert.equal(element("clipboardPaste").hidden, false);
 readMode = "allowed";
 await element("clipboardButton").fire("click");
 assert.equal(writes.at(-1), cleanXUrl, "retry should read and copy the clean X link");
-assert.equal(storage.history.length, 1);
-assert.equal(storage.history[0].source, "clipboard_popup");
+assert.equal(storage.history, undefined, "history must remain off by default");
 
 element("clipboardPasteInput").value = xUrl;
 await element("clipboardPasteInput").fire("input");
@@ -98,6 +100,6 @@ writeMode = "blocked";
 await element("clipboardButton").fire("click");
 assert.equal(messages.at(-1).type, "write-clipboard", "blocked direct writes should use the offscreen writer");
 assert.equal(messages.at(-1).text, cleanXUrl);
-assert.equal(storage.history.length, 2);
+assert.equal(storage.history, undefined);
 
-console.log("✓ popup focus, retry, paste, and copy fallback tests passed");
+console.log("✓ popup opt-in, retry, paste, and copy fallback tests passed");

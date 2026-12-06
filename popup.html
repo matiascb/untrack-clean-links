@@ -25,6 +25,7 @@
         <p id="clipboardPreview" class="url-preview">Copy a link, then click Read copied link.</p>
         <div id="clipboardMeta" class="result-meta" aria-live="polite"></div>
         <button id="clipboardButton" class="primary" type="button">Read copied link</button>
+        <p class="clipboard-disclosure">Reads clipboard text when you click. The first web link is cleaned locally. You can enable automatic preview in Settings.</p>
         <div id="clipboardPaste" class="paste-fallback" hidden>
           <label for="clipboardPasteInput">Or paste the link here</label>
           <textarea id="clipboardPasteInput" rows="2" placeholder="Paste a URL or text containing one"></textarea>
@@ -47,7 +48,7 @@
         <div id="historyList" class="history-list"></div>
       </section>
 
-      <p class="privacy-note">Clipboard contents, URLs and history stay local to this Chrome profile.</p>
+      <p class="privacy-note">Links are cleaned locally. Optional history stays in this Chrome profile.</p>
     </main>
 
     <script type="module" src="popup.js"></script>

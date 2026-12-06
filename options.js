@@ -1,6 +1,7 @@
 import { clearHistory, getHistory, getSettings, saveSettings } from "./storage.js";
 
 const version = document.getElementById("version");
+const autoReadClipboardInput = document.getElementById("autoReadClipboard");
 const saveHistoryInput = document.getElementById("saveHistory");
 const saveOriginalUrlsInput = document.getElementById("saveOriginalUrls");
 const clearHistoryButton = document.getElementById("clearHistory");
@@ -72,6 +73,7 @@ function renderHistory(history) {
 }
 
 const [settings, history] = await Promise.all([getSettings(), getHistory()]);
+autoReadClipboardInput.checked = settings.autoReadClipboard;
 saveHistoryInput.checked = settings.saveHistory;
 saveOriginalUrlsInput.checked = settings.saveOriginalUrls;
 saveOriginalUrlsInput.disabled = !settings.saveHistory;
@@ -79,6 +81,11 @@ renderHistory(history);
 
 chrome.storage.onChanged.addListener((changes, areaName) => {
   if (areaName === "local" && changes.history) renderHistory(changes.history.newValue);
+});
+
+autoReadClipboardInput.addEventListener("change", async () => {
+  await saveSettings({ autoReadClipboard: autoReadClipboardInput.checked });
+  showStatus("Saved");
 });
 
 saveHistoryInput.addEventListener("change", async () => {

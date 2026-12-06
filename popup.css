@@ -123,6 +123,7 @@ button { font: inherit; }
 
 .primary:disabled { opacity: 0.45; cursor: default; }
 .primary:not(:disabled):active { transform: translateY(1px); }
+.clipboard-disclosure { margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
 
 .paste-fallback { margin-top: 13px; }
 .paste-fallback label {

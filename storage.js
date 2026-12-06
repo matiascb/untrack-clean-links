@@ -1,6 +1,7 @@
 export const DEFAULT_SETTINGS = {
-  saveHistory: true,
-  saveOriginalUrls: true,
+  autoReadClipboard: false,
+  saveHistory: false,
+  saveOriginalUrls: false,
   maxHistoryItems: 200
 };
 
