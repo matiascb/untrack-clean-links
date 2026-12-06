@@ -26,8 +26,16 @@ const cases = [
     output: "https://open.spotify.com/track/123"
   },
   {
-    input: "https://x.com/JulioAPolizzi/status/2115125452163657962?s=20",
-    output: "https://x.com/JulioAPolizzi/status/2115125452163657962"
+    input: "https://x.com/matias/status/2121992577566359707?a=y5jQUDdZsv3rqf4BxLI&s=20",
+    output: "https://x.com/matias/status/2121992577566359707"
+  },
+  {
+    input: "https://twitter.com/matias/status/2121992577566359707?a=share&lang=en",
+    output: "https://twitter.com/matias/status/2121992577566359707?lang=en"
+  },
+  {
+    input: "https://example.com/article?a=section&utm_source=x",
+    output: "https://example.com/article?a=section"
   }
 ];
 

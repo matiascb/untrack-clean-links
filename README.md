@@ -2,7 +2,7 @@
 
 Untrack is a small Chrome extension for copying links without known tracking query parameters. It cleans URLs locally and leaves parameters it does not recognize in place.
 
-**Version:** 0.2.3 (Manifest V3). See the [privacy policy](PRIVACY.md) and [MIT license](LICENSE).
+**Version:** 0.2.4 (Manifest V3). See the [privacy policy](PRIVACY.md) and [MIT license](LICENSE).
 
 ## What it does
 
@@ -14,8 +14,8 @@ Untrack is a small Chrome extension for copying links without known tracking que
 For example:
 
 ~~~text
-https://x.com/JulioAPolizzi/status/2115125452163657962?s=20
-→ https://x.com/JulioAPolizzi/status/2115125452163657962
+https://x.com/matias/status/2121992577566359707?a=y5jQUDdZsv3rqf4BxLI&s=20
+→ https://x.com/matias/status/2121992577566359707
 ~~~
 
 Untrack removes matching query parameters. It does not expand short links, follow redirects, change the destination domain, or remove tracking embedded in a URL path.
@@ -77,7 +77,7 @@ node test-options.mjs
 node test-storage.mjs
 ~~~
 
-The cleaner test covers representative global and domain rules, including the X example. The popup test covers clipboard opt-in, a blocked read, a click retry, manual paste, and the offscreen copy fallback. The Settings test covers the version, full saved history, missing original URLs, live updates, and clearing history. The storage test checks that history and original URLs need separate opt-ins. These tests run with Node.js 22. The copied-link read and both normal and fallback writes were also checked in Chrome for Testing 156 on macOS in an earlier build; version 0.2.3 still needs its own manual browser check before store submission.
+The cleaner test covers representative global and domain rules, including the X example. The popup test covers clipboard opt-in, a blocked read, a click retry, manual paste, and the offscreen copy fallback. The Settings test covers the version, full saved history, missing original URLs, live updates, and clearing history. The storage test checks that history and original URLs need separate opt-ins. These tests run with Node.js 22. The copied-link read and both normal and fallback writes were also checked in Chrome for Testing 156 on macOS in an earlier build; version 0.2.4 still needs its own manual browser check before store submission.
 
 For a manual browser check, try a copied X link, a current-tab link with <code>utm_source</code>, and both context-menu actions. Also verify the paste fallback by denying clipboard access or testing a browser state where the read is blocked.
 

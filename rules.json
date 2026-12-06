@@ -135,12 +135,14 @@
     },
     "x.com": {
       "exact": [
+        "a",
         "s",
         "t"
       ]
     },
     "twitter.com": {
       "exact": [
+        "a",
         "s",
         "t"
       ]

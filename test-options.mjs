@@ -62,7 +62,7 @@ globalThis.chrome = {
 await import("./options.js");
 
 const list = element("historyList");
-assert.equal(element("version").textContent, "Version 0.2.3");
+assert.equal(element("version").textContent, "Version 0.2.4");
 assert.equal(element("autoReadClipboard").checked, false);
 assert.equal(element("historyCount").textContent, "7 saved links");
 assert.equal(list.children.length, 7, "Settings should show every saved entry");
