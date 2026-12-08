@@ -26,9 +26,10 @@ const element = (id) => {
 const manifest = JSON.parse(await fs.readFile(new URL("./manifest.json", import.meta.url), "utf8"));
 const first = {
   domain: "x.com",
-  originalUrl: "https://x.com/example/status/123?s=20",
+  originalUrl: "https://x.com/example/status/123?a=xyz&s=20",
   cleanUrl: "https://x.com/example/status/123",
-  removedCount: 1,
+  removedParams: ["a", "s"],
+  removedCount: 2,
   createdAt: "2026-11-02T12:00:00.000Z"
 };
 const withoutOriginal = {
@@ -39,7 +40,7 @@ const withoutOriginal = {
   createdAt: "2026-11-01T12:00:00.000Z"
 };
 const storage = {
-  settings: { autoReadClipboard: false, saveHistory: true, saveOriginalUrls: true },
+  settings: { autoReadClipboard: false, quickCleanPrompt: false, saveHistory: true, saveOriginalUrls: true },
   history: [first, withoutOriginal, ...Array.from({ length: 5 }, () => first)]
 };
 let onStorageChanged;
@@ -62,12 +63,22 @@ globalThis.chrome = {
 await import("./options.js");
 
 const list = element("historyList");
-assert.equal(element("version").textContent, "Version 0.2.5");
+assert.equal(element("version").textContent, "Version 0.3.0");
 assert.equal(element("autoReadClipboard").checked, false);
+assert.equal(element("quickCleanPrompt").checked, false);
 assert.equal(element("historyCount").textContent, "7 saved links");
+assert.equal(element("activityLinks").textContent, "6");
+assert.equal(element("activityParameters").textContent, "12");
+assert.equal(element("activityDomains").textContent, "1");
+assert.equal(element("topWebsites").children[0].children[0].children[0].textContent, "x.com");
+assert.equal(element("topWebsites").children[0].children[0].children[1].textContent, "6 links");
+assert.equal(element("topParameters").children[0].children[0].children[0].textContent, "a");
+assert.equal(element("topParameters").children[1].children[0].children[0].textContent, "s");
 assert.equal(list.children.length, 7, "Settings should show every saved entry");
 assert.equal(list.children[0].children[1].children[1].textContent, first.originalUrl);
 assert.equal(list.children[0].children[2].children[1].textContent, first.cleanUrl);
+assert.equal(list.children[0].children[3].children[1].children[0].textContent, "a");
+assert.equal(list.children[0].children[3].children[1].children[1].textContent, "s");
 assert.equal(
   list.children[1].children[1].children[1].textContent,
   "Original URL was not saved"
@@ -75,7 +86,11 @@ assert.equal(
 
 onStorageChanged({ history: { newValue: [withoutOriginal] } }, "local");
 assert.equal(element("historyCount").textContent, "1 saved link");
+assert.equal(element("activityLinks").textContent, "0");
+assert.equal(element("activityParameters").textContent, "0");
+assert.equal(element("activityDomains").textContent, "0");
 assert.equal(list.children.length, 1);
+assert.equal(list.children[0].children[3].children[1].children[0].textContent, "None");
 
 await element("clearHistory").fire("click");
 assert.deepEqual(storage.history, []);
@@ -87,4 +102,8 @@ element("autoReadClipboard").checked = true;
 await element("autoReadClipboard").fire("change");
 assert.equal(storage.settings.autoReadClipboard, true);
 
-console.log("✓ settings version and full history tests passed");
+element("quickCleanPrompt").checked = true;
+await element("quickCleanPrompt").fire("change");
+assert.equal(storage.settings.quickCleanPrompt, true);
+
+console.log("✓ settings, removed-parameter breakdown, and saved-activity tests passed");

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Untrack",
-  "version": "0.2.5",
+  "version": "0.3.0",
   "description": "Copy cleaner links by removing known tracking parameters locally on your device.",
   "minimum_chrome_version": "109",
   "permissions": [
@@ -16,6 +16,13 @@
     "service_worker": "background.js",
     "type": "module"
   },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*"],
+      "js": ["quick-clean.js"],
+      "run_at": "document_idle"
+    }
+  ],
   "action": {
     "default_title": "Untrack",
     "default_popup": "popup.html",

@@ -1,5 +1,5 @@
-import { cleanUrl } from "./cleaner.js";
-import { addHistoryItem } from "./storage.js";
+import { cleanUrl, extractUrlFromText } from "./cleaner.js";
+import { addHistoryItem, getSettings } from "./storage.js";
 
 const OFFSCREEN_URL = "offscreen.html";
 
@@ -57,11 +57,40 @@ async function writeClipboard(text) {
 }
 
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-  if (message?.target !== "background" || message?.type !== "write-clipboard") return;
-  writeClipboard(message.text)
-    .then(() => sendResponse({ ok: true }))
-    .catch((error) => sendResponse({ ok: false, error: String(error) }));
-  return true;
+  if (message?.target !== "background") return;
+
+  if (message.type === "write-clipboard") {
+    writeClipboard(message.text)
+      .then(() => sendResponse({ ok: true }))
+      .catch((error) => sendResponse({ ok: false, error: String(error) }));
+    return true;
+  }
+
+  if (message.type === "quick-clean-preview") {
+    (async () => {
+      if (!(await getSettings()).quickCleanPrompt) return { ok: true, result: null };
+      const sourceUrl = extractUrlFromText(message.text);
+      if (!sourceUrl) return { ok: true, result: null };
+      const result = await cleanUrl(sourceUrl);
+      return { ok: true, result: result.valid && result.changed ? result : null };
+    })()
+      .then(sendResponse)
+      .catch((error) => sendResponse({ ok: false, error: String(error) }));
+    return true;
+  }
+
+  if (message.type === "quick-clean-record") {
+    (async () => {
+      if (!(await getSettings()).quickCleanPrompt) return { ok: false };
+      const result = await cleanUrl(message.originalUrl);
+      if (!result.valid || !result.changed || result.cleanUrl !== message.cleanUrl) return { ok: false };
+      await addHistoryItem(result, "quick_clean");
+      return { ok: true };
+    })()
+      .then(sendResponse)
+      .catch((error) => sendResponse({ ok: false, error: String(error) }));
+    return true;
+  }
 });
 
 async function flashBadge(tabId, text) {

@@ -22,6 +22,13 @@
         <h2>Clipboard</h2>
         <label class="setting-row">
           <span>
+            <strong>Show a quick clean prompt after copying a link</strong>
+            <small>On HTTPS web pages in Chrome 145 or newer, Untrack checks copied text for a link with known tracking parameters. If it finds one, a small notice offers Clean &amp; copy. Off by default. Nothing is copied again unless you click.</small>
+          </span>
+          <input id="quickCleanPrompt" type="checkbox" />
+        </label>
+        <label class="setting-row">
+          <span>
             <strong>Preview copied links when Untrack opens</strong>
             <small>When enabled, opening the popup reads the current clipboard text to find a web link. Clipboard text stays on this device and is not saved unless you copy a link with history enabled.</small>
           </span>
@@ -47,6 +54,26 @@
         </label>
       </section>
 
+      <section class="panel" aria-labelledby="activityTitle">
+        <h2 id="activityTitle">Saved activity</h2>
+        <p>Calculated from local history in this Chrome profile (up to 200 saved links). Clearing history resets these figures.</p>
+        <div class="activity-stats">
+          <div class="activity-stat"><strong id="activityLinks">0</strong><span>links cleaned</span></div>
+          <div class="activity-stat"><strong id="activityParameters">0</strong><span>parameters removed</span></div>
+          <div class="activity-stat"><strong id="activityDomains">0</strong><span>link domains</span></div>
+        </div>
+        <div class="activity-rankings">
+          <div>
+            <h3>Most cleaned link domains</h3>
+            <ol id="topWebsites" class="activity-list"></ol>
+          </div>
+          <div>
+            <h3>Most common removed parameters</h3>
+            <ol id="topParameters" class="activity-list"></ol>
+          </div>
+        </div>
+      </section>
+
       <section class="panel" aria-labelledby="historyTitle">
         <div class="history-heading">
           <div>
@@ -61,8 +88,8 @@
 
       <section class="panel">
         <h2>Privacy</h2>
-        <p>Cleaning happens locally. Untrack has no analytics, account, backend, or URL uploads.</p>
-        <p>History uses <code>chrome.storage.local</code>, not Chrome Sync.</p>
+        <p>Cleaning happens locally. Untrack has no usage telemetry, account, backend, or URL uploads.</p>
+        <p>History and saved-activity figures use <code>chrome.storage.local</code>, not Chrome Sync.</p>
         <p><a href="https://github.com/matiascb/untrack-clean-links/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Read the privacy policy</a></p>
       </section>
 

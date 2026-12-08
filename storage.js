@@ -1,5 +1,6 @@
 export const DEFAULT_SETTINGS = {
   autoReadClipboard: false,
+  quickCleanPrompt: false,
   saveHistory: false,
   saveOriginalUrls: false,
   maxHistoryItems: 200

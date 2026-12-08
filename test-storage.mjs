@@ -21,9 +21,9 @@ const result = {
 };
 
 assert.deepEqual(
-  (({ autoReadClipboard, saveHistory, saveOriginalUrls }) =>
-    ({ autoReadClipboard, saveHistory, saveOriginalUrls }))(await getSettings()),
-  { autoReadClipboard: false, saveHistory: false, saveOriginalUrls: false }
+  (({ autoReadClipboard, quickCleanPrompt, saveHistory, saveOriginalUrls }) =>
+    ({ autoReadClipboard, quickCleanPrompt, saveHistory, saveOriginalUrls }))(await getSettings()),
+  { autoReadClipboard: false, quickCleanPrompt: false, saveHistory: false, saveOriginalUrls: false }
 );
 
 await addHistoryItem(result, "clipboard_popup");

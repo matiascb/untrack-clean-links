@@ -40,6 +40,21 @@ header p { margin: 2px 0 0; color: var(--muted); }
 .history-url { min-width: 0; overflow-wrap: anywhere; font-size: 13px; line-height: 1.5; user-select: text; }
 .history-url-missing { color: var(--muted); font-style: italic; }
 .history-empty { margin: 16px 0 0; font-size: 13px; }
+.history-removal-list { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.parameter-pill { border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.history-removal-empty { color: var(--muted); font-size: 13px; }
+.activity-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 22px; }
+.activity-stat { display: grid; gap: 2px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.activity-stat strong { font-size: 22px; line-height: 1.2; }
+.activity-stat span { color: var(--muted); font-size: 12px; }
+.activity-rankings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.activity-rankings h3 { margin: 0 0 10px; font-size: 13px; }
+.activity-list { margin: 0; padding-left: 21px; }
+.activity-list li { padding: 5px 0; }
+.activity-list-row { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+.activity-list-row span:first-child { overflow-wrap: anywhere; }
+.activity-list-row span:last-child { flex: none; color: var(--muted); }
+.activity-list-empty { color: var(--muted); font-size: 13px; list-style: none; margin-left: -21px; }
 .setting-row { display: flex; justify-content: space-between; gap: 28px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .setting-row strong { display: block; font-size: 14px; }
 .setting-row small { display: block; margin-top: 5px; max-width: 500px; color: var(--muted); line-height: 1.4; }
@@ -52,6 +67,8 @@ code { color: var(--text); }
 a { color: var(--accent); }
 
 @media (max-width: 520px) {
+  .activity-stats { grid-template-columns: 1fr; }
+  .activity-rankings { grid-template-columns: 1fr; }
   .history-heading { flex-direction: column; gap: 0; }
   .history-heading p { margin-bottom: 10px; }
   .history-count { margin-bottom: 16px; }
