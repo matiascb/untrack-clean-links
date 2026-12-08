@@ -2,12 +2,12 @@
 
 Untrack is a small Chrome extension for copying links without known tracking query parameters. It cleans URLs locally and leaves parameters it does not recognize in place.
 
-**Version:** 0.2.4 (Manifest V3). See the [privacy policy](PRIVACY.md) and [MIT license](LICENSE).
+**Version:** 0.2.5 (Manifest V3). See the [privacy policy](PRIVACY.md) and [MIT license](LICENSE).
 
 ## What it does
 
 - **Copied link:** Copy a link from a site or app, open Untrack, and click **Read copied link** to preview the result. Click **Clean copied link** to replace the clipboard contents. You can opt in to automatic clipboard preview in Settings. Untrack can find the first HTTP or HTTPS URL inside copied text.
-- **Current tab:** Open Untrack on a web page and click **Copy clean page link**.
+- **Current tab:** Open Untrack on a web page and click **Copy clean page link**. Chrome's internal pages do not provide a cleanable page URL.
 - **Context menu:** Right-click a link and choose **Copy clean link with Untrack**, or right-click a page and choose **Copy clean page URL**. A brief ✓ badge indicates a successful copy.
 - **Local history:** See recent links in the popup and the full saved history in Settings, with original and cleaned URLs. Clear history or change what is saved.
 
@@ -73,11 +73,12 @@ The extension uses plain JavaScript, HTML, and CSS. No package manager or bundle
 ~~~sh
 node test-cleaner.mjs
 node test-popup.mjs
+node test-popup-no-page.mjs
 node test-options.mjs
 node test-storage.mjs
 ~~~
 
-The cleaner test covers representative global and domain rules, including the X example. The popup test covers clipboard opt-in, a blocked read, a click retry, manual paste, and the offscreen copy fallback. The Settings test covers the version, full saved history, missing original URLs, live updates, and clearing history. The storage test checks that history and original URLs need separate opt-ins. These tests run with Node.js 22. The copied-link read and both normal and fallback writes were also checked in Chrome for Testing 156 on macOS in an earlier build; version 0.2.4 still needs its own manual browser check before store submission.
+The cleaner test covers representative global and domain rules, including the X example. The popup test covers clipboard opt-in, a blocked read, a click retry, manual paste, and the offscreen copy fallback. A separate popup test covers opening Untrack when Chrome does not expose the current tab URL. The Settings test covers the version, full saved history, missing original URLs, live updates, and clearing history. The storage test checks that history and original URLs need separate opt-ins. These tests run with Node.js 22. The copied-link read and both normal and fallback writes were also checked in Chrome for Testing 156 on macOS in an earlier build; version 0.2.5 still needs its own manual browser check before store submission.
 
 For a manual browser check, try a copied X link, a current-tab link with <code>utm_source</code>, and both context-menu actions. Also verify the paste fallback by denying clipboard access or testing a browser state where the read is blocked.
 

@@ -199,7 +199,14 @@ async function loadCurrentPage() {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     const sourceUrl = tab?.url;
 
-    if (!sourceUrl) throw new Error("No page URL available.");
+    if (!sourceUrl) {
+      pageResult = null;
+      pageTitle.textContent = "Current tab unavailable";
+      pageUrlPreview.textContent = "";
+      pageMeta.textContent = "Open a regular web page to clean its URL.";
+      pageCopyButton.disabled = true;
+      return;
+    }
 
     pageResult = await cleanUrl(sourceUrl);
     if (!pageResult.valid) {
